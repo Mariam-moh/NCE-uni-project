@@ -1,0 +1,2215 @@
+{
+  "info": {
+    "_postman_id": "nce-backend-production",
+    "name": "NCE Backend - Production",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://nce-backend.aa-labs.tech"
+    },
+    {
+      "key": "student_token",
+      "value": ""
+    },
+    {
+      "key": "monitor_token",
+      "value": ""
+    },
+    {
+      "key": "dean_token",
+      "value": ""
+    },
+    {
+      "key": "course_id",
+      "value": ""
+    },
+    {
+      "key": "exam_id",
+      "value": ""
+    },
+    {
+      "key": "session_id",
+      "value": ""
+    },
+    {
+      "key": "ai_session_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Auth",
+      "item": [
+        {
+          "name": "\u26a0\ufe0f Register \u2014 NOT available (use seed credentials)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "description": "There is no /auth/register endpoint in this project.\n\nUsers are created via: npx prisma db seed\n\nSeed credentials:\n  Dean    \u2192 50101010101 / dean123\n  Monitor \u2192 40101010101 / monitor123\n  Student \u2192 30101010101 / student123 (Sara Mahmoud)\n  Student \u2192 30101010102 / student123 (Omar Khaled)\n  Student \u2192 30101010103 / student123 (Nour Ibrahim)"
+          }
+        },
+        {
+          "name": "Login Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('token exists', () => pm.expect(j.data.token).to.be.a('string'));",
+                  "pm.test('role is Student', () => pm.expect(j.data.user.role).to.eql('Student'));",
+                  "pm.collectionVariables.set('student_token', j.data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalId\": \"30101010101\",\n  \"password\": \"student123\",\n  \"role\": \"Student\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Monitor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('monitor_token', pm.response.json().data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalId\": \"40101010101\",\n  \"password\": \"monitor123\",\n  \"role\": \"Monitor\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login Dean",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('dean_token', pm.response.json().data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalId\": \"50101010101\",\n  \"password\": \"dean123\",\n  \"role\": \"Dean\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get My Profile (Student)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('has nationalId', () => pm.expect(j.data.nationalId).to.exist);",
+                  "pm.test('role label', () => pm.expect(j.data.role).to.eql('Student'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - Login Wrong Role",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));",
+                  "pm.test('role mismatch error', () => pm.expect(pm.response.json().message).to.include('role'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalId\": \"30101010101\",\n  \"password\": \"student123\",\n  \"role\": \"Dean\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - Login Wrong Password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalId\": \"30101010101\",\n  \"password\": \"wrongpass\",\n  \"role\": \"Student\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - No Token on /me",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 - Courses",
+      "item": [
+        {
+          "name": "Create Course (Dean)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test('course name correct', () => pm.expect(j.data.name).to.eql('Computer Science 101'));",
+                  "pm.collectionVariables.set('course_id', j.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dean_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Computer Science 101\",\n  \"code\": \"CS101\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/courses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Enroll Student in Course (Dean)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dean_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nationalId\": \"30101010101\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}/enroll",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                "{{course_id}}",
+                "enroll"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List All Courses (Dean/Monitor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('returns array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dean_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get My Courses (Student)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('returns array', () => pm.expect(pm.response.json().data).to.be.an('array'));",
+                  "pm.test('has instructorName', () => pm.response.json().data.forEach(c => pm.expect(c).to.have.property('instructorName')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/my",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                "my"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Course Exams (Student)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('returns array', () => pm.expect(pm.response.json().data).to.be.an('array'));",
+                  "pm.test('has scheduleStatus', () => pm.response.json().data.forEach(e => pm.expect(e).to.have.property('scheduleStatus')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}/exams",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                "{{course_id}}",
+                "exams"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Course Exams (Dean/Monitor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('returns array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dean_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}/exams",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses",
+                "{{course_id}}",
+                "exams"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - Student Cannot Create Course",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hacked Course\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/courses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 - Exams",
+      "item": [
+        {
+          "name": "Create Exam (Dean)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test('title correct', () => pm.expect(j.data.title).to.eql('Midterm CS101'));",
+                  "pm.collectionVariables.set('exam_id', j.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dean_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Midterm CS101\",\n  \"duration\": 60,\n  \"type\": \"MIDTERM\",\n  \"courseId\": {{course_id}},\n  \"scheduledStart\": \"2026-05-01T09:00:00.000Z\",\n  \"scheduledEnd\": \"2026-05-01T10:00:00.000Z\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "create"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Question 1 (Dean)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dean_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"What does CPU stand for?\",\n  \"correctAnswer\": \"Central Processing Unit\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/{{exam_id}}/question",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "{{exam_id}}",
+                "question"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Question 2 (Dean)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dean_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"What does RAM stand for?\",\n  \"correctAnswer\": \"Random Access Memory\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/{{exam_id}}/question",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "{{exam_id}}",
+                "question"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Question 3 (Dean)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dean_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"What is 2 + 2?\",\n  \"correctAnswer\": \"4\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/{{exam_id}}/question",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "{{exam_id}}",
+                "question"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List All Exams (Student) - with scheduleStatus",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('returns array', () => pm.expect(j.data).to.be.an('array'));",
+                  "pm.test('has scheduleStatus', () => j.data.forEach(e => pm.expect(e).to.have.property('scheduleStatus')));",
+                  "pm.test('has faceTrackingEnabled', () => j.data.forEach(e => pm.expect(e).to.have.property('faceTrackingEnabled')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List All Exams (Dean/Monitor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('returns array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{dean_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/all",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Exams Filtered by Course",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/all?courseId={{course_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "all"
+              ],
+              "query": [
+                {
+                  "key": "courseId",
+                  "value": "{{course_id}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - Student Cannot Create Exam",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Fake Exam\",\n  \"duration\": 30\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/create",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "create"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 - Exam Session (Normal Flow)",
+      "item": [
+        {
+          "name": "Start Exam Session \u2192 triggers AI start",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test('sessionId returned', () => pm.expect(j.data.sessionId).to.exist);",
+                  "pm.test('aiSessionId returned', () => pm.expect(j.data.aiSessionId).to.not.be.null);",
+                  "pm.test('questions returned', () => pm.expect(j.data.questions).to.be.an('array'));",
+                  "pm.test('exam details returned', () => pm.expect(j.data.exam).to.exist);",
+                  "pm.test('exam has scheduleStatus', () => pm.expect(j.data.exam.scheduleStatus).to.exist);",
+                  "pm.test('no correctAnswer leaked', () => j.data.questions.forEach(q => pm.expect(q).to.not.have.property('correctAnswer')));",
+                  "pm.collectionVariables.set('session_id', j.data.sessionId);",
+                  "pm.collectionVariables.set('ai_session_id', j.data.aiSessionId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examId\": {{exam_id}}\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/start",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "start"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Session Status - ACTIVE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('status ACTIVE', () => pm.expect(j.data.status).to.eql('ACTIVE'));",
+                  "pm.test('exam has faceTrackingEnabled', () => pm.expect(j.data.exam).to.have.property('faceTrackingEnabled'));",
+                  "pm.test('endTime null', () => pm.expect(j.data.endTime).to.be.null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/session/{{session_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "session",
+                "{{session_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Submit Exam - All Correct \u2192 triggers AI end",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('score 100', () => pm.expect(j.data.score).to.eql(100));",
+                  "pm.test('correctCount = totalQuestions', () => pm.expect(j.data.correctCount).to.eql(j.data.totalQuestions));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": {{session_id}},\n  \"answers\": [\n    { \"questionId\": 1, \"answer\": \"Central Processing Unit\" },\n    { \"questionId\": 2, \"answer\": \"Random Access Memory\" },\n    { \"questionId\": 3, \"answer\": \"4\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/submit",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "submit"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Session Status - COMPLETED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('status COMPLETED', () => pm.expect(pm.response.json().data.status).to.eql('COMPLETED'));",
+                  "pm.test('score set', () => pm.expect(pm.response.json().data.score).to.be.a('number'));",
+                  "pm.test('endTime set', () => pm.expect(pm.response.json().data.endTime).to.not.be.null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/exam/session/{{session_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "session",
+                "{{session_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - Resubmit Completed Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('not active error', () => pm.expect(pm.response.json().message).to.include('not active'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": {{session_id}},\n  \"answers\": [{\"questionId\": 1, \"answer\": \"x\"}]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/submit",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "submit"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 - Exam Session (Partial Score)",
+      "item": [
+        {
+          "name": "Start New Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('session_id', pm.response.json().data.sessionId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examId\": {{exam_id}}\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/start",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "start"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Submit - 1 of 3 Correct (score ~33)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('score ~33', () => pm.expect(j.data.score).to.be.closeTo(33.33, 0.5));",
+                  "pm.test('correctCount 1', () => pm.expect(j.data.correctCount).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": {{session_id}},\n  \"answers\": [\n    { \"questionId\": 1, \"answer\": \"Central Processing Unit\" },\n    { \"questionId\": 2, \"answer\": \"wrong\" },\n    { \"questionId\": 3, \"answer\": \"wrong\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/submit",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "submit"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 - Frame Analysis & WebSocket",
+      "item": [
+        {
+          "name": "Start Session for Frame Test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('session_id', j.data.sessionId);",
+                  "pm.collectionVariables.set('ai_session_id', j.data.aiSessionId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examId\": {{exam_id}}\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/start",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "start"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Analyze Frame (Student) \u2192 POST raw JPEG bytes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('success true', () => pm.expect(j.success).to.be.true);",
+                  "pm.test('has warnings count', () => pm.expect(j.data.warnings).to.be.a('number'));",
+                  "pm.test('has terminated flag', () => pm.expect(j.data.terminated).to.be.a('boolean'));",
+                  "pm.test('has face_count', () => pm.expect(j.data.face_count).to.be.a('number'));",
+                  "if (j.data.new_warning_added) {",
+                  "  pm.test('violation_type set on warning', () => pm.expect(j.data.violation_type).to.not.be.null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/octet-stream"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/analyze/{{session_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "analyze",
+                "{{session_id}}"
+              ]
+            },
+            "description": "Body \u2192 binary \u2192 select a JPEG file. Content-Type must be application/octet-stream.\n\nFlow: Flutter \u2192 Backend \u2192 AI \u2192 Backend \u2192 Flutter\n\nWebSocket events pushed to Flutter:\n  'violation'          \u2192 { violationType, warningCount, message }\n  'session_terminated' \u2192 { message } when warnings >= 3"
+          }
+        },
+        {
+          "name": "AI Service \u2192 POST /ai/violation (internal key)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('warningCount incremented', () => pm.expect(pm.response.json().data.warningCount).to.be.a('number'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-internal-key",
+                "value": "nce-internal-ai-service-key-2026"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": {{session_id}},\n  \"type\": \"NO_FACE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ai/violation",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ai",
+                "violation"
+              ]
+            },
+            "description": "Simulates AI service calling /ai/violation via internal key (send_live_violation). Also triggers WebSocket emit to Flutter."
+          }
+        },
+        {
+          "name": "Monitor \u2192 POST /ai/violation (JWT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('warningCount incremented', () => pm.expect(pm.response.json().data.warningCount).to.be.a('number'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": {{session_id}},\n  \"type\": \"TAB_SWITCH\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ai/violation",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ai",
+                "violation"
+              ]
+            },
+            "description": "Monitor manually logs a violation via JWT. Also triggers WebSocket emit to Flutter."
+          }
+        },
+        {
+          "name": "FAIL - Analyze Frame Wrong SessionId (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/octet-stream"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/analyze/99999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "analyze",
+                "99999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - Analyze Frame as Monitor (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/octet-stream"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/analyze/{{session_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "analyze",
+                "{{session_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - Wrong Internal Key (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-internal-key",
+                "value": "wrong-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": {{session_id}},\n  \"type\": \"NO_FACE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ai/violation",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ai",
+                "violation"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 - AI Violations & Auto-Terminate",
+      "item": [
+        {
+          "name": "Start Session for Violation Test",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('session_id', pm.response.json().data.sessionId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examId\": {{exam_id}}\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam/start",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam",
+                "start"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Violation 1 - NO_FACE (warning=1, ACTIVE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('warningCount 1', () => pm.expect(pm.response.json().data.warningCount).to.eql(1));",
+                  "pm.test('still ACTIVE', () => pm.expect(pm.response.json().data.status).to.eql('ACTIVE'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": {{session_id}},\n  \"type\": \"NO_FACE\",\n  \"evidenceUrl\": \"https://example.com/evidence1.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ai/violation",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ai",
+                "violation"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Violation 2 - TAB_SWITCH (warning=2, ACTIVE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('warningCount 2', () => pm.expect(pm.response.json().data.warningCount).to.eql(2));",
+                  "pm.test('still ACTIVE', () => pm.expect(pm.response.json().data.status).to.eql('ACTIVE'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": {{session_id}},\n  \"type\": \"TAB_SWITCH\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ai/violation",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ai",
+                "violation"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Violation 3 - MULTIPLE_FACES \u2192 TERMINATED + WebSocket",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('warningCount 3', () => pm.expect(pm.response.json().data.warningCount).to.eql(3));",
+                  "pm.test('status TERMINATED', () => pm.expect(pm.response.json().data.status).to.eql('TERMINATED'));",
+                  "pm.test('endTime set', () => pm.expect(pm.response.json().data.endTime).to.not.be.null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": {{session_id}},\n  \"type\": \"MULTIPLE_FACES\",\n  \"evidenceUrl\": \"https://example.com/evidence3.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ai/violation",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ai",
+                "violation"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - Violation on TERMINATED Session (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": {{session_id}},\n  \"type\": \"HEAD_MOVEMENT\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ai/violation",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ai",
+                "violation"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 - Monitor Dashboard",
+      "item": [
+        {
+          "name": "Get Active Sessions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('returns array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/active-sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "active-sessions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Session Detail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('has violations', () => pm.expect(j.data.violations).to.be.an('array'));",
+                  "pm.test('has answers', () => pm.expect(j.data.answers).to.be.an('array'));",
+                  "pm.test('has grade field', () => pm.expect(j.data).to.have.property('grade'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/session/{{session_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "session",
+                "{{session_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Exam Report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('has sessions', () => pm.expect(pm.response.json().data.sessions).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/exam-report/{{exam_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "exam-report",
+                "{{exam_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Students Report - All",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('has summary', () => pm.expect(j.data.summary).to.exist);",
+                  "pm.test('has students array', () => pm.expect(j.data.students).to.be.an('array'));",
+                  "pm.test('summary has faceTrackingEnabled', () => pm.expect(j.data.summary).to.have.property('faceTrackingEnabled'));",
+                  "pm.test('students have grade field', () => j.data.students.forEach(s => pm.expect(s).to.have.property('grade')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/exam-report/{{exam_id}}/students",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "exam-report",
+                "{{exam_id}}",
+                "students"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Students Report - Suspicious Only",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('all suspicious', () => pm.response.json().data.students.forEach(s => pm.expect(s.warningCount).to.be.greaterThan(0)));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/exam-report/{{exam_id}}/students?type=suspicious",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "exam-report",
+                "{{exam_id}}",
+                "students"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "suspicious"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Students Report - Normal Only",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('all normal', () => pm.response.json().data.students.forEach(s => pm.expect(s.warningCount).to.eql(0)));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/exam-report/{{exam_id}}/students?type=normal",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "exam-report",
+                "{{exam_id}}",
+                "students"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "normal"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Violations Feed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('has violations', () => pm.expect(j.data.violations).to.be.an('array'));",
+                  "pm.test('violations have minutesAgo', () => j.data.violations.forEach(v => pm.expect(v.lastViolation).to.have.property('minutesAgo')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/exam-report/{{exam_id}}/violations",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "exam-report",
+                "{{exam_id}}",
+                "violations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Full Exam Report (NEW)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('has summary', () => pm.expect(j.data.summary).to.exist);",
+                  "pm.test('has students', () => pm.expect(j.data.students).to.be.an('array'));",
+                  "pm.test('has violations', () => pm.expect(j.data.violations).to.be.an('array'));",
+                  "pm.test('has faceTrackingEnabled', () => pm.expect(j.data).to.have.property('faceTrackingEnabled'));",
+                  "pm.test('has scheduleStatus', () => pm.expect(j.data).to.have.property('scheduleStatus'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/exam-report/{{exam_id}}/report",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "exam-report",
+                "{{exam_id}}",
+                "report"
+              ]
+            },
+            "description": "NEW endpoint \u2014 returns summary + all students + violations feed in one payload. Matches Figma 'Get Report' screen."
+          }
+        },
+        {
+          "name": "Get Cheating Methods List",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('returns array', () => pm.expect(pm.response.json().data).to.be.an('array'));",
+                  "pm.test('has value and label', () => pm.response.json().data.forEach(m => { pm.expect(m).to.have.property('value'); pm.expect(m).to.have.property('label'); }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/cheating-methods",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "cheating-methods"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Session Cheating Method",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('cheatingMethod updated', () => pm.expect(pm.response.json().data.cheatingMethod).to.eql('MULTIPLE_FACES'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cheatingMethod\": \"MULTIPLE_FACES\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/monitor/session/{{session_id}}/cheating-method",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "session",
+                "{{session_id}}",
+                "cheating-method"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Clear Session Cheating Method (null)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('cheatingMethod null', () => pm.expect(pm.response.json().data.cheatingMethod).to.be.null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cheatingMethod\": null\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/monitor/session/{{session_id}}/cheating-method",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "session",
+                "{{session_id}}",
+                "cheating-method"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - Student Cannot Access Monitor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/active-sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "active-sessions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "FAIL - Exam Report Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{monitor_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/monitor/exam-report/99999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "monitor",
+                "exam-report",
+                "99999"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

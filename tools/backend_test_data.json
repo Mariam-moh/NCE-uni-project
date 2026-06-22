@@ -1,0 +1,1397 @@
+﻿{
+    "fetchedAt":  "2026-06-20T18:48:28.9198702+03:00",
+    "baseUrl":  "https://nce-backend.aa-labs.tech",
+    "credentials":  [
+                        {
+                            "password":  "student123",
+                            "name":  "Sara Mahmoud",
+                            "nationalId":  "30101010101",
+                            "role":  "Student"
+                        },
+                        {
+                            "password":  "student123",
+                            "name":  "Omar Khaled",
+                            "nationalId":  "30101010102",
+                            "role":  "Student"
+                        },
+                        {
+                            "password":  "student123",
+                            "name":  "Nour Ibrahim",
+                            "nationalId":  "30101010103",
+                            "role":  "Student"
+                        },
+                        {
+                            "password":  "monitor123",
+                            "name":  "Monitor",
+                            "nationalId":  "40101010101",
+                            "role":  "Monitor"
+                        },
+                        {
+                            "password":  "dean123",
+                            "name":  "Dean",
+                            "nationalId":  "50101010101",
+                            "role":  "Dean"
+                        }
+                    ],
+    "logins":  [
+                   {
+                       "account":  {
+                                       "password":  "student123",
+                                       "name":  "Sara Mahmoud",
+                                       "nationalId":  "30101010101",
+                                       "role":  "Student"
+                                   },
+                       "user":  {
+                                    "id":  12,
+                                    "nationalId":  "30101010101",
+                                    "role":  "Student",
+                                    "name":  "Sara Mahmoud"
+                                },
+                       "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyLCJyb2xlIjoiU1RVREVOVCIsImlhdCI6MTc4MTk3MDUxMCwiZXhwIjoxNzgyMDEzNzEwfQ.TZOas_MMh_QYYA9LNSvgu6Zhw68mWfOAgWxfXMU2VMc"
+                   },
+                   {
+                       "account":  {
+                                       "password":  "student123",
+                                       "name":  "Omar Khaled",
+                                       "nationalId":  "30101010102",
+                                       "role":  "Student"
+                                   },
+                       "user":  {
+                                    "id":  13,
+                                    "nationalId":  "30101010102",
+                                    "role":  "Student",
+                                    "name":  "Omar Khaled"
+                                },
+                       "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEzLCJyb2xlIjoiU1RVREVOVCIsImlhdCI6MTc4MTk3MDUxMCwiZXhwIjoxNzgyMDEzNzEwfQ.rkbb3ir3r60XS2KpaKj3Rs1RYpNb1mU_HjW6bL9ENkE"
+                   },
+                   {
+                       "account":  {
+                                       "password":  "student123",
+                                       "name":  "Nour Ibrahim",
+                                       "nationalId":  "30101010103",
+                                       "role":  "Student"
+                                   },
+                       "user":  {
+                                    "id":  14,
+                                    "nationalId":  "30101010103",
+                                    "role":  "Student",
+                                    "name":  "Nour Ibrahim"
+                                },
+                       "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjE0LCJyb2xlIjoiU1RVREVOVCIsImlhdCI6MTc4MTk3MDUxMSwiZXhwIjoxNzgyMDEzNzExfQ.PjRK3GKMHz4CKZ-9vG2O39G-wgFCQXu0KgNtRipek4M"
+                   },
+                   {
+                       "account":  {
+                                       "password":  "monitor123",
+                                       "name":  "Monitor",
+                                       "nationalId":  "40101010101",
+                                       "role":  "Monitor"
+                                   },
+                       "user":  {
+                                    "id":  11,
+                                    "nationalId":  "40101010101",
+                                    "role":  "Monitor",
+                                    "name":  "Mohamed Ali"
+                                },
+                       "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjExLCJyb2xlIjoiTU9OSVRPUiIsImlhdCI6MTc4MTk3MDUxMSwiZXhwIjoxNzgyMDEzNzExfQ.svRRWT1irLX2nbOIH4UWfmFPoLwJ1cgLbFkU-H8shjw"
+                   },
+                   {
+                       "account":  {
+                                       "password":  "dean123",
+                                       "name":  "Dean",
+                                       "nationalId":  "50101010101",
+                                       "role":  "Dean"
+                                   },
+                       "user":  {
+                                    "id":  10,
+                                    "nationalId":  "50101010101",
+                                    "role":  "Dean",
+                                    "name":  "Dr. Ahmed Hassan"
+                                },
+                       "token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEwLCJyb2xlIjoiREVBTiIsImlhdCI6MTc4MTk3MDUxMiwiZXhwIjoxNzgyMDEzNzEyfQ.AgwyofWDaDp19O7lDJQxflQXzA7K3MMRVL-wyDJHGTA"
+                   }
+               ],
+    "data":  {
+                 "monitor":  {
+                                 "profile":  {
+                                                 "id":  11,
+                                                 "nationalId":  "40101010101",
+                                                 "role":  "Monitor",
+                                                 "name":  "Mohamed Ali",
+                                                 "photoUrl":  null
+                                             },
+                                 "activeSessions":  [
+                                                        {
+                                                            "id":  61,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T14:55:09.116Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "513cd710-0dfd-44c9-a0f3-55e6e7a24494",
+                                                            "createdAt":  "2026-06-20T14:55:09.116Z",
+                                                            "updatedAt":  "2026-06-20T14:55:09.524Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  60,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T12:08:20.952Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "ef90edc5-dddc-4d60-a784-5728defe8285",
+                                                            "createdAt":  "2026-06-20T12:08:20.952Z",
+                                                            "updatedAt":  "2026-06-20T12:08:21.339Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  59,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T12:01:58.386Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "b798ad5b-26b7-4611-984e-fbc3be623f90",
+                                                            "createdAt":  "2026-06-20T12:01:58.386Z",
+                                                            "updatedAt":  "2026-06-20T12:01:58.782Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  58,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:51:36.172Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "6f8cdc06-2121-49b1-be69-77fe9d7bc7d2",
+                                                            "createdAt":  "2026-06-20T11:51:36.172Z",
+                                                            "updatedAt":  "2026-06-20T11:51:36.542Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  57,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:42:23.802Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "111b736c-a60f-42ff-9e17-2cf3040bb463",
+                                                            "createdAt":  "2026-06-20T11:42:23.802Z",
+                                                            "updatedAt":  "2026-06-20T11:42:24.178Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  56,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:38:08.757Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "fe5db356-c4dc-495b-a964-6f71dceef534",
+                                                            "createdAt":  "2026-06-20T11:38:08.757Z",
+                                                            "updatedAt":  "2026-06-20T11:38:09.119Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  55,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:34:19.802Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "8bdf442d-4de1-4387-8d08-d0c0adefa9b0",
+                                                            "createdAt":  "2026-06-20T11:34:19.802Z",
+                                                            "updatedAt":  "2026-06-20T11:34:20.178Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  54,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:30:11.776Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "63907fba-0ba7-4500-a082-a78433f2879f",
+                                                            "createdAt":  "2026-06-20T11:30:11.776Z",
+                                                            "updatedAt":  "2026-06-20T11:30:12.151Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  53,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:28:12.471Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "7f4caf33-8b08-4db7-b3e3-68fec72d4ddb",
+                                                            "createdAt":  "2026-06-20T11:28:12.471Z",
+                                                            "updatedAt":  "2026-06-20T11:28:12.870Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  51,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:23:13.349Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "260c0eda-10d9-417c-acd4-20ac4cd5ab2c",
+                                                            "createdAt":  "2026-06-20T11:23:13.349Z",
+                                                            "updatedAt":  "2026-06-20T11:23:13.713Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  50,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:20:25.585Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "41955fad-638d-446e-a899-2b3c02750687",
+                                                            "createdAt":  "2026-06-20T11:20:25.585Z",
+                                                            "updatedAt":  "2026-06-20T11:20:25.960Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  49,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:17:11.219Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "6f8ad438-fc96-4f15-8ab8-502d6bd90f75",
+                                                            "createdAt":  "2026-06-20T11:17:11.219Z",
+                                                            "updatedAt":  "2026-06-20T11:17:11.570Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  48,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:16:40.284Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "6dd4b1c8-622b-4db9-8d7c-c62d09b861eb",
+                                                            "createdAt":  "2026-06-20T11:16:40.284Z",
+                                                            "updatedAt":  "2026-06-20T11:16:40.664Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  47,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:11:58.308Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "de841175-0f2e-475a-a969-a1858eb8b9ec",
+                                                            "createdAt":  "2026-06-20T11:11:58.308Z",
+                                                            "updatedAt":  "2026-06-20T11:11:58.683Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  46,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:08:23.541Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "70c3fc1b-dfe5-465e-8e59-3442f4440f8e",
+                                                            "createdAt":  "2026-06-20T11:08:23.541Z",
+                                                            "updatedAt":  "2026-06-20T11:08:23.907Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  45,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T11:03:54.773Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "8fddd0c4-9be7-43fe-8445-edaca843360b",
+                                                            "createdAt":  "2026-06-20T11:03:54.773Z",
+                                                            "updatedAt":  "2026-06-20T11:03:55.145Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  44,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T10:56:25.719Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "4eec8915-ad29-4d3b-99a6-711cd5895fe8",
+                                                            "createdAt":  "2026-06-20T10:56:25.719Z",
+                                                            "updatedAt":  "2026-06-20T10:56:26.118Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  42,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T10:39:41.645Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "d5667241-48ed-485a-a50e-43c4f9ede114",
+                                                            "createdAt":  "2026-06-20T10:39:41.645Z",
+                                                            "updatedAt":  "2026-06-20T10:39:42.051Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  41,
+                                                            "studentId":  12,
+                                                            "examId":  12,
+                                                            "startTime":  "2026-06-20T10:33:50.839Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "372527a8-c9ae-4d5c-b4b8-77642a2e606f",
+                                                            "createdAt":  "2026-06-20T10:33:50.839Z",
+                                                            "updatedAt":  "2026-06-20T10:33:51.200Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  12,
+                                                                         "title":  "Live Test Exam",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                                         "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                                         "scheduleStatus":  "ACTIVE"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  39,
+                                                            "studentId":  12,
+                                                            "examId":  11,
+                                                            "startTime":  "2026-06-20T10:16:04.251Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "a4cab0ba-c650-4130-bc65-a67f79adcf84",
+                                                            "createdAt":  "2026-06-20T10:16:04.251Z",
+                                                            "updatedAt":  "2026-06-20T10:16:04.646Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  11,
+                                                                         "title":  "Midterm CS101",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                                         "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                                         "scheduleStatus":  "ENDED"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  38,
+                                                            "studentId":  12,
+                                                            "examId":  11,
+                                                            "startTime":  "2026-06-20T09:12:33.526Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "d906117d-6a91-4171-be10-dbc5b939e234",
+                                                            "createdAt":  "2026-06-20T09:12:33.526Z",
+                                                            "updatedAt":  "2026-06-20T09:12:33.961Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  11,
+                                                                         "title":  "Midterm CS101",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                                         "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                                         "scheduleStatus":  "ENDED"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  37,
+                                                            "studentId":  12,
+                                                            "examId":  9,
+                                                            "startTime":  "2026-06-17T20:27:32.984Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "121ff112-1be0-4383-84df-e5217fa8da48",
+                                                            "createdAt":  "2026-06-17T20:27:32.984Z",
+                                                            "updatedAt":  "2026-06-17T20:27:33.366Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  9,
+                                                                         "title":  "Midterm CS101",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                                         "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                                         "scheduleStatus":  "ENDED"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  36,
+                                                            "studentId":  12,
+                                                            "examId":  9,
+                                                            "startTime":  "2026-06-17T20:01:03.468Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "8ef84bf4-0ef2-4563-83ab-ad73cda4ed05",
+                                                            "createdAt":  "2026-06-17T20:01:03.468Z",
+                                                            "updatedAt":  "2026-06-17T20:01:03.858Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  9,
+                                                                         "title":  "Midterm CS101",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                                         "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                                         "scheduleStatus":  "ENDED"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  35,
+                                                            "studentId":  12,
+                                                            "examId":  9,
+                                                            "startTime":  "2026-06-17T18:19:37.725Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "8a97634a-2e62-4bb0-92db-88c205f3d496",
+                                                            "createdAt":  "2026-06-17T18:19:37.725Z",
+                                                            "updatedAt":  "2026-06-17T18:19:38.135Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  9,
+                                                                         "title":  "Midterm CS101",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                                         "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                                         "scheduleStatus":  "ENDED"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  34,
+                                                            "studentId":  12,
+                                                            "examId":  9,
+                                                            "startTime":  "2026-06-17T12:50:23.090Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "abdb0552-0806-457e-a1a1-36d06cf8e7d7",
+                                                            "createdAt":  "2026-06-17T12:50:23.090Z",
+                                                            "updatedAt":  "2026-06-17T12:50:23.461Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  9,
+                                                                         "title":  "Midterm CS101",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                                         "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                                         "scheduleStatus":  "ENDED"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  33,
+                                                            "studentId":  12,
+                                                            "examId":  9,
+                                                            "startTime":  "2026-06-17T12:01:46.747Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "b254da8d-1942-4b2a-8a89-4a314b971e72",
+                                                            "createdAt":  "2026-06-17T12:01:46.747Z",
+                                                            "updatedAt":  "2026-06-17T12:01:47.137Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  9,
+                                                                         "title":  "Midterm CS101",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                                         "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                                         "scheduleStatus":  "ENDED"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  29,
+                                                            "studentId":  12,
+                                                            "examId":  9,
+                                                            "startTime":  "2026-05-30T16:48:36.380Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "e053c1c4-a347-4680-b3f3-a0d0b480e02f",
+                                                            "createdAt":  "2026-05-30T16:48:36.380Z",
+                                                            "updatedAt":  "2026-05-30T16:50:01.808Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  9,
+                                                                         "title":  "Midterm CS101",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                                         "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                                         "scheduleStatus":  "ENDED"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        },
+                                                        {
+                                                            "id":  28,
+                                                            "studentId":  12,
+                                                            "examId":  9,
+                                                            "startTime":  "2026-05-30T16:48:11.416Z",
+                                                            "endTime":  null,
+                                                            "status":  "ACTIVE",
+                                                            "warningCount":  0,
+                                                            "score":  null,
+                                                            "cheatingMethod":  null,
+                                                            "aiSessionId":  "45358ced-72d3-41be-b12a-2288b01eed0d",
+                                                            "createdAt":  "2026-05-30T16:48:11.416Z",
+                                                            "updatedAt":  "2026-05-30T16:48:11.791Z",
+                                                            "student":  {
+                                                                            "id":  12,
+                                                                            "nationalId":  "30101010101",
+                                                                            "role":  "Student"
+                                                                        },
+                                                            "exam":  {
+                                                                         "id":  9,
+                                                                         "title":  "Midterm CS101",
+                                                                         "duration":  60,
+                                                                         "faceTrackingEnabled":  false,
+                                                                         "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                                         "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                                         "scheduleStatus":  "ENDED"
+                                                                     },
+                                                            "violations":  [
+
+                                                                           ]
+                                                        }
+                                                    ],
+                                 "courses":  [
+                                                 {
+                                                     "id":  8,
+                                                     "name":  "Computer Science 101",
+                                                     "code":  "CS101",
+                                                     "instructorName":  null
+                                                 }
+                                             ],
+                                 "exams":  [
+                                               {
+                                                   "id":  12,
+                                                   "title":  "Live Test Exam",
+                                                   "duration":  60,
+                                                   "type":  "MIDTERM",
+                                                   "faceTrackingEnabled":  false,
+                                                   "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                   "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                   "courseId":  8,
+                                                   "createdAt":  "2026-06-20T10:25:32.649Z",
+                                                   "questions":  [
+                                                                     {
+                                                                         "id":  34,
+                                                                         "text":  "What does CPU stand for?"
+                                                                     },
+                                                                     {
+                                                                         "id":  35,
+                                                                         "text":  "What does RAM stand for?"
+                                                                     },
+                                                                     {
+                                                                         "id":  36,
+                                                                         "text":  "What is 2 + 2?"
+                                                                     }
+                                                                 ],
+                                                   "course":  {
+                                                                  "id":  8,
+                                                                  "name":  "Computer Science 101",
+                                                                  "code":  "CS101",
+                                                                  "instructorName":  null
+                                                              },
+                                                   "scheduleStatus":  "ACTIVE"
+                                               },
+                                               {
+                                                   "id":  11,
+                                                   "title":  "Midterm CS101",
+                                                   "duration":  60,
+                                                   "type":  "MIDTERM",
+                                                   "faceTrackingEnabled":  false,
+                                                   "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                   "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                   "courseId":  8,
+                                                   "createdAt":  "2026-06-19T22:18:41.820Z",
+                                                   "questions":  [
+                                                                     {
+                                                                         "id":  33,
+                                                                         "text":  "What does CPU stand for?"
+                                                                     }
+                                                                 ],
+                                                   "course":  {
+                                                                  "id":  8,
+                                                                  "name":  "Computer Science 101",
+                                                                  "code":  "CS101",
+                                                                  "instructorName":  null
+                                                              },
+                                                   "scheduleStatus":  "ENDED"
+                                               },
+                                               {
+                                                   "id":  10,
+                                                   "title":  "Midterm CS101",
+                                                   "duration":  60,
+                                                   "type":  "MIDTERM",
+                                                   "faceTrackingEnabled":  false,
+                                                   "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                   "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                   "courseId":  8,
+                                                   "createdAt":  "2026-06-19T21:53:16.249Z",
+                                                   "questions":  [
+
+                                                                 ],
+                                                   "course":  {
+                                                                  "id":  8,
+                                                                  "name":  "Computer Science 101",
+                                                                  "code":  "CS101",
+                                                                  "instructorName":  null
+                                                              },
+                                                   "scheduleStatus":  "ENDED"
+                                               },
+                                               {
+                                                   "id":  9,
+                                                   "title":  "Midterm CS101",
+                                                   "duration":  60,
+                                                   "type":  "MIDTERM",
+                                                   "faceTrackingEnabled":  false,
+                                                   "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                   "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                   "courseId":  8,
+                                                   "createdAt":  "2026-05-30T16:47:22.850Z",
+                                                   "questions":  [
+                                                                     {
+                                                                         "id":  31,
+                                                                         "text":  "What does CPU stand for?"
+                                                                     },
+                                                                     {
+                                                                         "id":  32,
+                                                                         "text":  "What does RAM stand for?"
+                                                                     }
+                                                                 ],
+                                                   "course":  {
+                                                                  "id":  8,
+                                                                  "name":  "Computer Science 101",
+                                                                  "code":  "CS101",
+                                                                  "instructorName":  null
+                                                              },
+                                                   "scheduleStatus":  "ENDED"
+                                               }
+                                           ],
+                                 "cheatingMethods":  [
+                                                         {
+                                                             "value":  "LOOKING_LEFT",
+                                                             "label":  "Looking left"
+                                                         },
+                                                         {
+                                                             "value":  "LOOKING_RIGHT",
+                                                             "label":  "Looking right"
+                                                         },
+                                                         {
+                                                             "value":  "LOOKING_DOWN",
+                                                             "label":  "Looking down"
+                                                         },
+                                                         {
+                                                             "value":  "TAB_SWITCH",
+                                                             "label":  "Tab switch"
+                                                         },
+                                                         {
+                                                             "value":  "CAMERA_OFF",
+                                                             "label":  "Camera off"
+                                                         },
+                                                         {
+                                                             "value":  "NO_FACE",
+                                                             "label":  "No face"
+                                                         },
+                                                         {
+                                                             "value":  "MULTIPLE_FACES",
+                                                             "label":  "Multiple faces"
+                                                         },
+                                                         {
+                                                             "value":  "HEAD_MOVEMENT",
+                                                             "label":  "Head movement"
+                                                         },
+                                                         {
+                                                             "value":  "OTHER",
+                                                             "label":  "Other"
+                                                         }
+                                                     ]
+                             },
+                 "courseExams":  null,
+                 "dean":  {
+                              "profile":  {
+                                              "id":  10,
+                                              "nationalId":  "50101010101",
+                                              "role":  "Dean",
+                                              "name":  "Dr. Ahmed Hassan",
+                                              "photoUrl":  null
+                                          },
+                              "courses":  [
+                                              {
+                                                  "id":  8,
+                                                  "name":  "Computer Science 101",
+                                                  "code":  "CS101",
+                                                  "instructorName":  null
+                                              }
+                                          ],
+                              "exams":  [
+                                            {
+                                                "id":  12,
+                                                "title":  "Live Test Exam",
+                                                "duration":  60,
+                                                "type":  "MIDTERM",
+                                                "faceTrackingEnabled":  false,
+                                                "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                "courseId":  8,
+                                                "createdAt":  "2026-06-20T10:25:32.649Z",
+                                                "questions":  [
+                                                                  {
+                                                                      "id":  34,
+                                                                      "text":  "What does CPU stand for?"
+                                                                  },
+                                                                  {
+                                                                      "id":  35,
+                                                                      "text":  "What does RAM stand for?"
+                                                                  },
+                                                                  {
+                                                                      "id":  36,
+                                                                      "text":  "What is 2 + 2?"
+                                                                  }
+                                                              ],
+                                                "course":  {
+                                                               "id":  8,
+                                                               "name":  "Computer Science 101",
+                                                               "code":  "CS101",
+                                                               "instructorName":  null
+                                                           },
+                                                "scheduleStatus":  "ACTIVE"
+                                            },
+                                            {
+                                                "id":  11,
+                                                "title":  "Midterm CS101",
+                                                "duration":  60,
+                                                "type":  "MIDTERM",
+                                                "faceTrackingEnabled":  false,
+                                                "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                "courseId":  8,
+                                                "createdAt":  "2026-06-19T22:18:41.820Z",
+                                                "questions":  [
+                                                                  {
+                                                                      "id":  33,
+                                                                      "text":  "What does CPU stand for?"
+                                                                  }
+                                                              ],
+                                                "course":  {
+                                                               "id":  8,
+                                                               "name":  "Computer Science 101",
+                                                               "code":  "CS101",
+                                                               "instructorName":  null
+                                                           },
+                                                "scheduleStatus":  "ENDED"
+                                            },
+                                            {
+                                                "id":  10,
+                                                "title":  "Midterm CS101",
+                                                "duration":  60,
+                                                "type":  "MIDTERM",
+                                                "faceTrackingEnabled":  false,
+                                                "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                "courseId":  8,
+                                                "createdAt":  "2026-06-19T21:53:16.249Z",
+                                                "questions":  [
+
+                                                              ],
+                                                "course":  {
+                                                               "id":  8,
+                                                               "name":  "Computer Science 101",
+                                                               "code":  "CS101",
+                                                               "instructorName":  null
+                                                           },
+                                                "scheduleStatus":  "ENDED"
+                                            },
+                                            {
+                                                "id":  9,
+                                                "title":  "Midterm CS101",
+                                                "duration":  60,
+                                                "type":  "MIDTERM",
+                                                "faceTrackingEnabled":  false,
+                                                "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                "courseId":  8,
+                                                "createdAt":  "2026-05-30T16:47:22.850Z",
+                                                "questions":  [
+                                                                  {
+                                                                      "id":  31,
+                                                                      "text":  "What does CPU stand for?"
+                                                                  },
+                                                                  {
+                                                                      "id":  32,
+                                                                      "text":  "What does RAM stand for?"
+                                                                  }
+                                                              ],
+                                                "course":  {
+                                                               "id":  8,
+                                                               "name":  "Computer Science 101",
+                                                               "code":  "CS101",
+                                                               "instructorName":  null
+                                                           },
+                                                "scheduleStatus":  "ENDED"
+                                            }
+                                        ]
+                          },
+                 "student":  {
+                                 "profile":  {
+                                                 "id":  12,
+                                                 "nationalId":  "30101010101",
+                                                 "role":  "Student",
+                                                 "name":  "Sara Mahmoud",
+                                                 "photoUrl":  null
+                                             },
+                                 "myCourses":  [
+                                                   {
+                                                       "id":  8,
+                                                       "name":  "Computer Science 101",
+                                                       "code":  "CS101",
+                                                       "instructorName":  null
+                                                   }
+                                               ],
+                                 "exams":  [
+                                               {
+                                                   "id":  12,
+                                                   "title":  "Live Test Exam",
+                                                   "duration":  60,
+                                                   "type":  "MIDTERM",
+                                                   "faceTrackingEnabled":  false,
+                                                   "scheduledStart":  "2026-06-20T10:20:00.000Z",
+                                                   "scheduledEnd":  "2026-06-20T18:00:00.000Z",
+                                                   "courseId":  8,
+                                                   "createdAt":  "2026-06-20T10:25:32.649Z",
+                                                   "questions":  [
+                                                                     {
+                                                                         "id":  34,
+                                                                         "text":  "What does CPU stand for?"
+                                                                     },
+                                                                     {
+                                                                         "id":  35,
+                                                                         "text":  "What does RAM stand for?"
+                                                                     },
+                                                                     {
+                                                                         "id":  36,
+                                                                         "text":  "What is 2 + 2?"
+                                                                     }
+                                                                 ],
+                                                   "course":  {
+                                                                  "id":  8,
+                                                                  "name":  "Computer Science 101",
+                                                                  "code":  "CS101",
+                                                                  "instructorName":  null
+                                                              },
+                                                   "scheduleStatus":  "ACTIVE"
+                                               },
+                                               {
+                                                   "id":  11,
+                                                   "title":  "Midterm CS101",
+                                                   "duration":  60,
+                                                   "type":  "MIDTERM",
+                                                   "faceTrackingEnabled":  false,
+                                                   "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                   "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                   "courseId":  8,
+                                                   "createdAt":  "2026-06-19T22:18:41.820Z",
+                                                   "questions":  [
+                                                                     {
+                                                                         "id":  33,
+                                                                         "text":  "What does CPU stand for?"
+                                                                     }
+                                                                 ],
+                                                   "course":  {
+                                                                  "id":  8,
+                                                                  "name":  "Computer Science 101",
+                                                                  "code":  "CS101",
+                                                                  "instructorName":  null
+                                                              },
+                                                   "scheduleStatus":  "ENDED"
+                                               },
+                                               {
+                                                   "id":  10,
+                                                   "title":  "Midterm CS101",
+                                                   "duration":  60,
+                                                   "type":  "MIDTERM",
+                                                   "faceTrackingEnabled":  false,
+                                                   "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                   "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                   "courseId":  8,
+                                                   "createdAt":  "2026-06-19T21:53:16.249Z",
+                                                   "questions":  [
+
+                                                                 ],
+                                                   "course":  {
+                                                                  "id":  8,
+                                                                  "name":  "Computer Science 101",
+                                                                  "code":  "CS101",
+                                                                  "instructorName":  null
+                                                              },
+                                                   "scheduleStatus":  "ENDED"
+                                               },
+                                               {
+                                                   "id":  9,
+                                                   "title":  "Midterm CS101",
+                                                   "duration":  60,
+                                                   "type":  "MIDTERM",
+                                                   "faceTrackingEnabled":  false,
+                                                   "scheduledStart":  "2026-05-01T09:00:00.000Z",
+                                                   "scheduledEnd":  "2026-05-01T10:00:00.000Z",
+                                                   "courseId":  8,
+                                                   "createdAt":  "2026-05-30T16:47:22.850Z",
+                                                   "questions":  [
+                                                                     {
+                                                                         "id":  31,
+                                                                         "text":  "What does CPU stand for?"
+                                                                     },
+                                                                     {
+                                                                         "id":  32,
+                                                                         "text":  "What does RAM stand for?"
+                                                                     }
+                                                                 ],
+                                                   "course":  {
+                                                                  "id":  8,
+                                                                  "name":  "Computer Science 101",
+                                                                  "code":  "CS101",
+                                                                  "instructorName":  null
+                                                              },
+                                                   "scheduleStatus":  "ENDED"
+                                               }
+                                           ]
+                             },
+                 "courseId":  8
+             }
+}
